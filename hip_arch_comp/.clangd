@@ -1,0 +1,23 @@
+If:
+  PathMatch: .*\.cu$
+CompileFlags:
+  Add:
+    - -x
+    - cuda
+    - -nocudainc
+    - -nocudalib
+    - -I../src/cuda_includes/usr/local/cuda/include
+    - --cuda-host-only
+    - -Wno-unknown-cuda-version
+  Remove:
+    - --cuda-path=*
+    - --cuda-gpu-arch=*
+    - -x
+    - hip
+    - --offload-arch=gfx1030
+    - -D__HIP_PLATFORM_AMD__
+Diagnostics:
+  Suppress:
+    - undeclared_var_use
+    - redefinition_different_typedef
+    - redefinition
