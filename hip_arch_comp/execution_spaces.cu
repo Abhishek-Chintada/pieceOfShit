@@ -4,7 +4,6 @@
 #include <thrust/execution_policy.h>
 #include <thrust/transform.h>
 #include <thrust/universal_vector.h>
-#include <vector>
 
 auto main() -> int {
   float k = 0.5;
